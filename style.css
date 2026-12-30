@@ -1,0 +1,392 @@
+:root {
+  --color-primary: #183C91;
+  --color-primary-light: #EDF1FC;
+  --color-bg: #FAF8F3;
+  --color-surface: #FFFFFF;
+  --color-text: #202124;
+  --color-muted: #686868;
+  --color-border: #E3E2DE;
+  --color-on-primary: #FFFFFF;
+  --color-pressed: #102C70;
+  --color-neutral-pressed: #F0EEE8;
+  --color-control: #878782;
+  --color-disabled: #ECEBE7;
+  --color-scrim: #00000052;
+  --color-photo-label: #202124CC;
+  --font-family: Pretendard, system-ui, sans-serif;
+  --tracking-base: 0px;
+  --type-h1: 700 24px/34px var(--font-family);
+  --type-h2: 700 20px/28px var(--font-family);
+  --type-title: 600 17px/24px var(--font-family);
+  --type-body: 500 16px/24px var(--font-family);
+  --type-description: 400 14px/21px var(--font-family);
+  --type-label: 500 14px/20px var(--font-family);
+  --type-caption: 400 12px/18px var(--font-family);
+  --type-active: 700 14px/20px var(--font-family);
+  --frame-reference: 390px;
+  --page-inset: var(--space-20);
+  --grid-gap: var(--space-12);
+  --section-gap: var(--space-32);
+  --touch-min: 44px;
+  --bar-height: 56px;
+  --field-height: 48px;
+  --action-height: 52px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --line-thin: 1px;
+  --radius-tag: 6px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --border-divider: var(--line-thin) solid var(--color-border);
+  --border-control: var(--line-thin) solid var(--color-control);
+  --border-active: var(--line-thin) solid var(--color-primary);
+  --focus-ring: 2px solid var(--color-primary);
+  --focus-offset: 2px;
+  --shadow-flat: none;
+  --shadow-marker: 0px 2px 8px #0000000F;
+  --shadow-summary: 0px 4px 16px #0000001A;
+  --shadow-sheet: 0px -4px 24px #0000001A;
+  --category-height: 88px;
+  --chip-height: 36px;
+  --switch-height: 44px;
+  --marker-height: 36px;
+  --summary-thumb: 80px;
+  --map-min-height: 320px;
+  --tag-height: 26px;
+  --row-min-height: 64px;
+  --logo-height: 24px;
+  --icon-small: 20px;
+  --icon-default: 24px;
+  --icon-stroke: 2px;
+  --illustration-size: 40px;
+  --illustration-stroke: 2px;
+  --ratio-nearby: 4 / 3;
+  --ratio-list: 16 / 9;
+  --ratio-detail: 4 / 3;
+  --ratio-thumb: 1 / 1;  --hat:var(--color-bg);
+  --accent:var(--color-primary);
+  --paper:var(--color-bg);
+  --ink:var(--color-text);
+  --gutter:var(--page-inset);
+}
+*{box-sizing:border-box}
+body,h1,h2{margin:0}
+body{background:var(--color-neutral-pressed);font:var(--type-body);color:var(--ink);letter-spacing:var(--tracking-base)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--frame-reference)),var(--frame-reference)));justify-content:center;gap:var(--space-24);padding:var(--space-24) 0;max-width:1240px;margin:auto}
+h1{font:var(--type-active);color:var(--color-muted);margin:0 var(--space-12) var(--space-12)}
+.home{background:var(--paper);padding-bottom:var(--section-gap)}
+button{border:0;padding:0;background:none;font:var(--type-label);color:inherit;min-height:var(--touch-min);text-align:inherit}
+svg{width:var(--icon-small);height:var(--icon-small);fill:none;stroke:currentColor;stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+header,.line,.brand,.location,.more{display:flex;align-items:center}
+header,.line{justify-content:space-between}
+header{min-height:var(--bar-height);padding:0 var(--gutter);color:var(--accent)}
+.brand{height:var(--logo-height);gap:var(--space-4);font:900 23px/24px var(--font-family);letter-spacing:-1px}
+.brand svg{width:30px;height:var(--logo-height)}
+.location{gap:var(--space-4);font:var(--type-active);color:var(--ink)}
+.location svg:last-child{transform:rotate(90deg);width:16px}
+section{padding:0 var(--gutter);margin-top:var(--section-gap)}
+.purposes{margin-top:var(--space-16)}
+h2{font:var(--type-h2);margin-bottom:var(--space-12)}
+.tiles,.pair{display:grid;gap:var(--grid-gap);grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-8);padding:var(--space-12) var(--space-8);min-height:var(--category-height);background:var(--color-surface);border-radius:var(--radius-card);outline:var(--border-divider);outline-offset:-1px;color:var(--color-text)}
+.tile svg{width:var(--illustration-size);height:var(--illustration-size);color:var(--accent);stroke-width:var(--illustration-stroke)}
+.ink{fill:currentColor}
+.A{--sketch-size:52px}
+.A .tile{
+  background:transparent;
+  outline:none;
+  color:var(--color-text);
+  font:var(--type-label);
+  padding-block:6px;
+}
+.A .tile svg{width:var(--sketch-size);height:var(--sketch-size);color:var(--accent)}
+.line{min-height:var(--touch-min);margin-top:calc(-1 * var(--space-8));margin-bottom:var(--space-4)}
+.line h2{margin:0}
+.more{color:var(--accent)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{display:block;width:100%;min-width:0}
+.photo{display:block;position:relative;overflow:hidden;aspect-ratio:var(--ratio-nearby);border-radius:var(--radius-card)}
+.photo::before{content:"";position:absolute;inset:0 0 auto;width:100%;aspect-ratio:1;background-size:203% 203%;background-position:var(--crop);transform:translateY(-12%)}
+.books{--crop:0% 0%}
+.white{--crop:100% 0%}
+.window{--crop:0% 100%;aspect-ratio:var(--ratio-list)}
+.window::before{transform:translateY(-22%)}
+strong,.meta{display:block}
+strong{font:var(--type-title);margin-top:var(--space-8)}
+.meta{font:var(--type-description);color:var(--color-muted);margin-top:var(--space-4)}
+i{font-style:normal}
+main{align-items:start}
+article{min-width:0}
+.screen{
+ --white:var(--color-surface);--blue:var(--color-primary);--muted:var(--color-muted);
+ --s:var(--space-8);--m:var(--space-12);--l:var(--space-16);--xl:var(--space-24);
+ background:var(--paper);position:relative;padding:0 var(--gutter) var(--section-gap);min-height:897px;overflow:hidden;overflow-wrap:anywhere
+}
+.screen h2{margin:var(--xl) 0 var(--m)}
+.screen p,.screen small{margin:0;color:var(--muted);font:var(--type-description)}
+.screen b,.bar{font:var(--type-title)}
+.bar,.field,.loc,.row,.switch,.switch span,.chips,.chips span,.actions span,.tags,.marker,.summary,.here,.result p,.empty span{display:flex;align-items:center}
+.bar{min-height:var(--bar-height);gap:var(--s);margin-bottom:var(--m)}
+.bar svg,.field svg{color:var(--blue);width:var(--icon-default);height:var(--icon-default)}
+.field,.switch,.actions span,.empty span{background:var(--white);border:var(--border-control);border-radius:var(--radius-control)}
+.field{padding:0 var(--l);gap:var(--s);min-height:var(--field-height)}
+.field span,.field.typing svg:last-child{color:var(--muted)}
+.field.typing{border:var(--border-active)}
+.field.typing svg:last-child,.summary svg{margin-left:auto}
+.loc{color:var(--blue);gap:var(--s);min-height:var(--touch-min);margin-top:var(--m)}
+.loc+p{padding-bottom:var(--xl);border-bottom:var(--border-divider)}
+.row{justify-content:space-between;gap:var(--s)}
+.search .row{padding:var(--m) 0;min-height:var(--row-min-height);border-bottom:var(--border-divider)}
+.search small{display:block;margin-top:var(--space-4);font:var(--type-caption)}
+.search .row svg{color:var(--muted)}
+.search .none{margin-top:var(--section-gap)}
+.chips,.tags{flex-wrap:wrap;gap:var(--s);margin-top:var(--m)}
+.chips span,.marker,.here,.tags span,.number{border-radius:var(--radius-pill);background:var(--white);font:var(--type-label)}
+.chips span{padding:var(--chip-y) var(--chip-x);min-height:var(--touch-min);border:var(--border-control);gap:var(--space-4)}
+.chips svg{width:16px;height:16px}
+.chips .sel{background:var(--color-primary-light);color:var(--blue);border:var(--border-active);font:var(--type-active)}
+.switch{min-height:var(--switch-height);overflow:hidden;margin-top:var(--m);border:var(--border-active);align-items:stretch}
+.switch span{flex:1;justify-content:center;gap:var(--s);font:var(--type-label);color:var(--blue)}
+.switch .active,.screen .primary{background:var(--blue);color:var(--color-on-primary);border-color:var(--blue);font-weight:700}
+.count{font:var(--type-label);margin:var(--space-20) 0 var(--m)}
+.result+.result{margin-top:var(--xl)}
+.result .photo{aspect-ratio:var(--ratio-list)}
+.result .photo:before{transform:translateY(-21%)}
+.result .row{margin-top:var(--m)}
+.tags{margin-top:var(--s)}
+.tags span{background:var(--color-disabled);padding:var(--space-4) var(--s);border-radius:var(--radius-tag);font:var(--type-caption)}
+.filter{height:897px}
+.shade{position:absolute;inset:0;background:var(--color-scrim);display:flex;align-items:end}
+.sheet{width:100%;padding:var(--space-20) var(--gutter) var(--l);background:var(--white);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;box-shadow:var(--shadow-sheet)}
+.sheet h2{margin:0;color:var(--ink)}
+.sheet .row{color:var(--blue);font:var(--type-label)}
+.sheet b{display:block;margin-top:var(--xl)}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:var(--m);margin-top:var(--section-gap)}
+.actions span,.empty span{justify-content:center;padding:0 var(--l);min-height:var(--action-height)}
+.mapped{display:flex;flex-direction:column}
+.mapbox{position:relative;min-height:var(--map-min-height);flex:1;border-radius:var(--radius-card);overflow:hidden}
+.streets{position:absolute;width:100%;height:100%;stroke:none;fill:var(--muted);font:var(--type-caption)}
+.marker,.here{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:var(--shadow-marker);color:var(--blue)}
+.marker{padding:0 var(--m);min-height:var(--touch-min);border:var(--border-active)}
+.m0{left:39%;top:36%}.m1{left:72%;top:60%}.m2{left:23%;top:72%}.m3{left:77%;top:17%}.m4{left:26%;top:12%}
+.here{left:46%;top:49%;font:var(--type-caption);gap:var(--space-4);padding:var(--space-4) var(--s)}
+.here:before{content:"";background:var(--blue);width:10px;height:10px;border-radius:50%}
+.summary{padding:var(--l);gap:var(--m);margin-top:var(--m);border-radius:var(--radius-card);background:var(--white);box-shadow:var(--shadow-summary);font:var(--type-label)}
+.summary .photo{width:var(--summary-thumb);aspect-ratio:var(--ratio-thumb)}
+.summary .photo:before{transform:none}
+.summary p{margin:var(--space-4) 0}
+.hero{position:relative}
+.hero .photo{aspect-ratio:var(--ratio-detail)}
+.hero .number{position:absolute;bottom:var(--m);right:var(--m);background:var(--color-photo-label);color:var(--white);padding:var(--space-4) var(--s);font:var(--type-caption)}
+.name{font:var(--type-h1);margin-top:var(--space-20)}
+.detail h2:not(:first-of-type){border-top:var(--border-divider);padding-top:var(--xl)}
+.detail .row+.row{margin-top:var(--m)}
+.empty{text-align:center}
+.empty h2{margin-bottom:var(--s)}
+.empty span{margin:var(--xl) auto 0;width:fit-content;min-width:160px}
+.garden,.group{--crop:100% 100%}.desk{--crop:0% 100%}.coffee{--crop:0% 0%}.chair{--crop:100% 0%}
+.all{max-height:897px;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:389px){.screen{--gutter:var(--l)}.screen:not(.filter)>.chips span{padding-inline:var(--s)}}
+
+/* S02–S06 */
+.screen{
+ --chip-y:7px;--chip-x:var(--space-12);
+ --art-empty:96px;--label-width:72px;--marker-max:144px;
+ --map-text:#414741;--check:var(--space-8);
+}
+.screen .hit{display:grid;place-items:center;min-width:var(--touch-min);min-height:var(--touch-min);color:var(--blue);flex-shrink:0}
+.bar .hit{margin-inline:-10px}
+.field .hit{margin-left:auto;margin-right:-10px}
+.sheet .hit{margin-right:-8px}
+.screen button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.search mark,.screen em,.summary b{color:var(--blue);background:none;font-weight:700;font-style:normal}
+.result em{margin-right:var(--space-4)}
+.screen:has(>.empty){display:flex;flex-direction:column}
+.empty{flex:1;display:grid;place-content:center;justify-items:center;padding-block:var(--section-gap);word-break:keep-all}
+.empty>svg{width:var(--art-empty);height:var(--art-empty);color:var(--blue)}
+.empty h2{margin-top:var(--l)}
+.screen:has(.sticky){height:897px;overflow-y:auto;scrollbar-width:thin;scroll-padding-top:240px}
+.sticky{position:sticky;top:0;z-index:3;background:var(--paper);padding-bottom:var(--m);border-bottom:var(--border-divider);flex-shrink:0}
+.sticky .bar{margin-bottom:var(--space-4)}
+.switch span{min-height:var(--touch-min)}
+.count{margin-top:var(--m)}
+.sheet .chips .sel{background:var(--blue);color:var(--white)}
+.sheet .sel:before{content:"";width:var(--check);height:4px;border-left:2px solid;border-bottom:2px solid;transform:rotate(-45deg);margin-bottom:3px}
+.sheet .chips span{padding-inline:var(--s);min-width:var(--touch-min);justify-content:center}
+.sheet .notice{margin-top:var(--l);color:var(--blue);font:var(--type-label)}
+.notice+.actions{margin-top:var(--m)}
+.sheet{max-height:100%;overflow:auto}
+.tags span:first-child{font-weight:700;background:var(--color-primary-light);color:var(--blue)}
+.screen:has(.sticky .sel) .result .tags span:nth-child(2){color:var(--blue);background:var(--color-primary-light);font-weight:700}
+.marker{display:block;max-width:min(40%,var(--marker-max));overflow:hidden;text-overflow:ellipsis;line-height:calc(var(--touch-min) - 2px);text-align:center}
+.streets text{fill:var(--map-text);paint-order:stroke;stroke:white;stroke-width:3px}
+.here{font-weight:700;gap:var(--s);padding-inline:var(--m);top:48%}
+.here:before{outline:2px solid var(--white);box-shadow:0 0 0 5px #183C9133}
+.detail .row{align-items:baseline}
+.detail .row p{flex:0 0 var(--label-width)}
+.detail .row>span:last-child{text-align:right;word-break:keep-all;overflow-wrap:anywhere}
+.detail h2{font:var(--type-title)}
+.amenities{display:flex;flex-wrap:wrap;gap:var(--s)}
+.amenities span{font:var(--type-label);background:var(--color-primary-light);color:var(--blue);border-radius:var(--radius-tag);padding:var(--s) var(--m)}
+.amenities span:before{content:"✓";margin-right:var(--space-4)}
+
+@media(max-width:389px){main{grid-template-columns:100%}.home{--gutter:var(--space-16)}}
+/*
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Pretendard;font-weight:100 900;src:url(assets/Pretendard.woff2) format("woff2")}
+.photo::before{background-image:url(assets/cafes.png)}
+
+.extra::before{background-image:url(assets/details.png)}
+/* 단일 모바일 앱 */
+body{margin:0;overflow:hidden}
+#app,dialog.screen{max-width:var(--frame-reference);width:100%;margin:auto}
+#app>.screen,#app>.home{height:100dvh;min-height:0;overflow-y:auto;scrollbar-width:none}
+#app>.home{padding-top:env(safe-area-inset-top)}
+button,[data-do],.gallery{cursor:pointer}
+button.field,button.row,.result,.summary{width:100%;font:var(--type-body)}
+button.result{display:block}
+input{flex:1;width:0;font:inherit;border:0;outline:0}
+.field:focus-within{border:var(--border-active)}
+#clear{margin-left:auto;margin-right:-12px}
+#clear[hidden],dialog:not([open]){display:none}
+dialog.screen{position:fixed;inset:auto 0 0;max-height:100dvh;border:none;padding:0;background:transparent;color:var(--ink);min-height:0;border-radius:var(--radius-sheet) var(--radius-sheet) 0 0}
+dialog::backdrop{background:var(--color-scrim)}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gallery .photo{flex:0 0 100%;scroll-snap-align:start}
+.gallery .window:before{transform:translateY(-12%)}
+.number{pointer-events:none}
+.screen .tags span.match{color:var(--blue);background:var(--color-primary-light);font-weight:700}
+#suggest .empty{margin-top:10vh}
+#app .summary{font:var(--type-label)}
+@media(max-width:389px){#app .screen{--gutter:16px}}
+
+/* 지도와 하단 요약 카드의 높이를 독립적으로 유지 */
+.mapped .summary,.mapped .count,.mapped .summary .photo{flex-shrink:0}
+.mapped .summary{min-height:calc(var(--summary-thumb) + 2 * var(--l))}
+.mapped .streets{inset:0;display:block}
+.mapped .mapbox{background:#EAE9E3}
+/* Let the map take the space left by the toolbar and the summary. */
+#app>.mapped{padding-bottom:max(env(safe-area-inset-bottom),clamp(12px,20dvh - 136px,32px))}
+.mapped .count{margin-block:clamp(8px,5dvh - 30px,12px)}
+.mapped .mapbox{min-height:200px;container-type:size}
+@container (max-height:349px){
+ .m4{top:max(25px,12%)}
+ .m0{top:max(76px,36%)}
+ .here{top:max(116px,48%,36% + 40px)}
+ .m1{top:max(156px,60%,48% + 40px,36% + 80px)}
+ .m2{top:76%}
+}
+@media(max-height:620px){
+ .mapped .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .mapped .chips span{flex:none}
+}
+#app>.mapped{--map-gap:clamp(8px,5dvh - 23px,12px)}
+.mapped .sticky .bar{min-height:clamp(var(--touch-min),15dvh - 49px,var(--bar-height))}
+.mapped .chips,.mapped .switch,.mapped .summary{margin-top:var(--map-gap)}
+.mapped .sticky{padding-bottom:var(--map-gap)}
+.mapped .summary{
+ --map-inset:clamp(8px,10dvh - 54px,16px);
+ padding-block:var(--map-inset);
+ min-height:calc(var(--summary-thumb) + 2 * var(--map-inset))
+}
